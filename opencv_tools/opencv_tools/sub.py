@@ -20,7 +20,9 @@ class ImageSubscriber(Node):
         self.subscription = self.create_subscription(
             Image,
             'usb_webcam',
-            video_qos)
+            self.listener_callback,
+            video_qos,
+        )
         self.subscription # prevent unused variable warning
         self.br = CvBridge()
 
