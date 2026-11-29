@@ -13,3 +13,12 @@ em
 lark
 pyyaml
 typing_extensions
+empy
+lark
+PyYAML
+PyQt5>=5.15.0
+setuptools>=58.0.0
+pyyaml>=5.4
+empy>=3.3.4
+catkin-pkg>=0.4.24
+rospkg>=1.4.0
