@@ -1,0 +1,4 @@
+---
+int32[] indices
+string[] paths
+string[] names

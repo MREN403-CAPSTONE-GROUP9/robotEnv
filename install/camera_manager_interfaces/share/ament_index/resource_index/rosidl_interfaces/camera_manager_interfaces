@@ -1,0 +1,4 @@
+srv/ListCameras.idl
+srv/ListCameras.srv
+srv/SelectCamera.idl
+srv/SelectCamera.srv

@@ -68,8 +68,9 @@ The `.venv` directory is intentionally excluded from Git. A virtual
 environment contains machine-specific executables and paths, so a copy
 committed from one computer would not be reliable on another computer or
 clone. Instead, `requirements.txt` is tracked and `./setup.sh` creates the
-local `.venv` and installs its dependencies. Run the setup script once after
-cloning on each computer.
+local `.venv` and installs its dependencies. The virtual environment also
+exposes system Python packages required by ROS build tools. Run the setup
+script once after cloning on each computer.
 
 ## Windows and WSL2
 
@@ -119,6 +120,33 @@ https://learn.microsoft.com/en-us/windows/wsl/wsl-config#configuration-settings-
 and then enable firewall passthrough
 ```
 Set-NetFirewallHyperVVMSetting -Name '{40E0AC32-46A5-438A-A0B2-2B479E8F2E90}' -DefaultInboundAction Allow
+```
+
+check  `env | grep ROS`
+and ensure they are the same on both 
+
+may need to
+
+```
+export ROS_DOMAIN_ID=42
+```
+have also tried cycloneDDS as an alternateve
+
+on wsl and pi
+```
+sudo apt update && sudo apt install -y ros-$ROS_DISTRO-rmw-cyclonedds-cpp
+```
+
+on wsl
+```
+export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+export CYCLONEDDS_URI='<CycloneDDS><Domain><General><Interfaces><NetworkInterface name="wlan0"/></Interfaces></General></Domain></CycloneDDS>'
+```
+
+on pi 
+```
+export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+export CYCLONEDDS_URI='<CycloneDDS><Domain><General><Interfaces><NetworkInterface name="wlan0"/></Interfaces></General></Domain></CycloneDDS>'
 ```
 
 ## Related Repositories

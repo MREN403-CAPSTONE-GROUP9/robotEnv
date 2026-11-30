@@ -1,0 +1,19 @@
+// generated from rosidl_adapter/resource/srv.idl.em
+// with input from camera_manager_interfaces/srv/ListCameras.srv
+// generated code does not contain a copyright notice
+
+
+module camera_manager_interfaces {
+  module srv {
+    struct ListCameras_Request {
+      uint8 structure_needs_at_least_one_member;
+    };
+    struct ListCameras_Response {
+      sequence<int32> indices;
+
+      sequence<string> paths;
+
+      sequence<string> names;
+    };
+  };
+};

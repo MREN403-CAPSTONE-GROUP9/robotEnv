@@ -78,8 +78,12 @@ if (( ${#ros_packages[@]} > 0 )); then
     sudo apt-get install -y "${ros_packages[@]}"
 fi
 
-python3 -m venv "${ROOT_DIR}/.venv"
+python3 -m venv --system-site-packages "${ROOT_DIR}/.venv"
 "${ROOT_DIR}/.venv/bin/python" -m pip install --upgrade pip
+if "${ROOT_DIR}/.venv/bin/python" -m pip show em >/dev/null 2>&1; then
+    printf 'Removing conflicting PyPI package em from the project environment.\n'
+    "${ROOT_DIR}/.venv/bin/python" -m pip uninstall --yes em
+fi
 "${ROOT_DIR}/.venv/bin/python" -m pip install -r "${REQUIREMENTS_FILE}"
 
 bashrc="${HOME}/.bashrc"

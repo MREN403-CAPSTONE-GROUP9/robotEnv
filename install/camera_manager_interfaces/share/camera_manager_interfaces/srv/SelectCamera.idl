@@ -1,0 +1,17 @@
+// generated from rosidl_adapter/resource/srv.idl.em
+// with input from camera_manager_interfaces/srv/SelectCamera.srv
+// generated code does not contain a copyright notice
+
+
+module camera_manager_interfaces {
+  module srv {
+    struct SelectCamera_Request {
+      int32 index;
+    };
+    struct SelectCamera_Response {
+      boolean success;
+
+      string message;
+    };
+  };
+};
